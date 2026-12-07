@@ -1,571 +1,1496 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>何欣雨 | Hayoko</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Sans:wght@300;400;500;700&display=swap');
-        
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>何欣雨 — Hayoko</title>
+<meta name="description" content="何欣雨（Hayoko），内容创作者，FreeBSD 中文社区成员。写代码，也写字。计算机、医学、美剧。博客：blog.hayoko.cn。">
+<meta name="theme-color" content="#f4f0e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="何欣雨 — Hayoko">
+<meta property="og:description" content="内容创作者，FreeBSD 中文社区成员。写代码，也写字。">
+<meta property="og:url" content="https://hayoko.cn">
+<meta property="og:image" content="https://hayoko.cn/my-photo-1.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='4' fill='%23b8432a'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23f4f0e6' font-family='serif'%3E%E4%BD%95%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+    :root {
+        --paper: #f4f0e6;
+        --paper-2: #eae5d8;
+        --ink: #1c1a17;
+        --ink-soft: #56514a;
+        --ink-faint: #6e675c;
+        --rule: rgba(28, 26, 23, 0.16);
+        --rule-strong: rgba(28, 26, 23, 0.42);
+        --accent: #b8432a;
+        --contrast-bg: #1c1a17;
+        --contrast-fg: #f4f0e6;
+        --accent-on-dark: #e0714f;
+        --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "SimSun", serif;
+        --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Helvetica Neue", Arial, sans-serif;
+        --mono: "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+        --gutter: clamp(1.25rem, 5vw, 4rem);
+        --wrap: 1160px;
+    }
+
+    @media (prefers-color-scheme: dark) {
         :root {
-            --primary-color: #3b82f6;
-            --secondary-color: #64748b;
-            --accent-color: #f472b6;
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
-            --light-text: #64748b;
+            --paper: #151412;
+            --paper-2: #1e1c19;
+            --ink: #ece7db;
+            --ink-soft: #b3ac9f;
+            --ink-faint: #8b8477;
+            --rule: rgba(236, 231, 219, 0.14);
+            --rule-strong: rgba(236, 231, 219, 0.38);
+            --accent: #d9603f;
+            --contrast-bg: #201e1a;
+            --contrast-fg: #ece7db;
         }
-        
-        body {
-            font-family: 'Noto Sans SC', 'Noto Sans', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+        color-scheme: light dark;
+        scroll-behavior: smooth;
+        scroll-padding-top: 86px;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        margin: 0;
+        background-color: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+        overflow-x: clip;
+    }
+
+    /* 纸张颗粒 */
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+        opacity: 0.5;
+        mix-blend-mode: multiply;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        body::after { filter: invert(1); mix-blend-mode: screen; opacity: 0.32; }
+    }
+
+    h1, h2, h3, p, figure, figcaption, dl, dd, blockquote { margin: 0; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; }
+
+    ::selection { background: var(--accent); color: var(--paper); }
+
+    :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+    }
+
+    .wrap {
+        width: min(var(--wrap), calc(100% - var(--gutter) * 2));
+        margin-inline: auto;
+    }
+
+    .skip {
+        position: absolute;
+        top: -100%;
+        left: 1rem;
+        z-index: 1000;
+        padding: 0.7rem 1rem;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 0.8rem;
+        text-decoration: none;
+    }
+    .skip:focus { top: 1rem; }
+
+    /* ---------- 刊头 ---------- */
+    .masthead {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: var(--paper);
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .masthead-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        min-height: 64px;
+    }
+
+    .wordmark {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.6rem;
+        text-decoration: none;
+        color: var(--ink);
+    }
+    .wordmark .cn {
+        font-family: var(--serif);
+        font-size: 1.3rem;
+        letter-spacing: 0.06em;
+        line-height: 1.2;
+    }
+    .wordmark .en {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+
+    .nav { display: flex; gap: 1.9rem; }
+
+    .nav a {
+        position: relative;
+        padding: 0.25rem 0;
+        font-size: 0.82rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-soft);
+        text-decoration: none;
+    }
+    .nav a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 1px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: right;
+        transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .nav a:hover,
+    .nav a[aria-current="true"] { color: var(--ink); }
+    .nav a:hover::after,
+    .nav a[aria-current="true"]::after {
+        transform: scaleX(1);
+        transform-origin: left;
+    }
+
+    .lang {
+        display: flex;
+        border: 1px solid var(--rule-strong);
+    }
+    .lang button {
+        padding: 0.32rem 0.55rem;
+        border: 0;
+        background: transparent;
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-faint);
+        cursor: pointer;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
+    .lang button + button { border-left: 1px solid var(--rule-strong); }
+    .lang button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+    }
+
+    /* ---------- 首屏 ---------- */
+    .hero {
+        padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(2rem, 4vw, 3.5rem);
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(240px, 330px);
+        gap: clamp(2rem, 5vw, 5.5rem);
+        align-items: end;
+    }
+
+    .hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+    .hero-kicker .mark {
+        flex: none;
+        width: 6px;
+        height: 6px;
+        background: var(--accent);
+    }
+
+    .hero-title { margin-top: 1.4rem; }
+
+    .hero-name {
+        display: block;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(4.2rem, 12vw, 9.5rem);
+        line-height: 0.95;
+        letter-spacing: 0.015em;
+    }
+
+    .hero-alias-row {
+        display: flex;
+        align-items: center;
+        gap: 1.1rem;
+        margin-top: 0.45rem;
+    }
+
+    .hero-alias {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(1.7rem, 4.2vw, 3rem);
+        line-height: 1;
+        letter-spacing: 0.02em;
+        color: var(--accent);
+    }
+
+    .seal {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2rem;
+        height: 2rem;
+        background: var(--accent);
+        color: #f7f1e3;
+        font-family: var(--serif);
+        font-size: 1rem;
+        line-height: 1;
+        transform: rotate(-4deg);
+        box-shadow: inset 0 0 0 2px rgba(247, 241, 227, 0.28);
+        user-select: none;
+    }
+
+    .hero-lede {
+        max-width: 36em;
+        margin-top: 1.75rem;
+        font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+        line-height: 1.9;
+        color: var(--ink-soft);
+    }
+
+    .cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.4rem 2.5rem;
+        margin-top: 2.25rem;
+    }
+
+    .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        padding-bottom: 0.35rem;
+        border-bottom: 1px solid var(--ink);
+        font-size: 0.9rem;
+        letter-spacing: 0.06em;
+        color: var(--ink);
+        text-decoration: none;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .cta .arrow { transition: transform 0.25s ease; }
+    .cta:hover { color: var(--accent); border-color: var(--accent); }
+    .cta:hover .arrow { transform: translate(3px, -3px); }
+    .cta--muted { border-color: var(--rule-strong); color: var(--ink-soft); }
+
+    .hero-figure { align-self: end; }
+
+    .photo-frame {
+        padding: 0.5rem;
+        border: 1px solid var(--rule-strong);
+        background: var(--paper-2);
+    }
+    .photo-frame img {
+        width: 100%;
+        height: clamp(320px, 42vw, 460px);
+        object-fit: cover;
+        object-position: center 25%;
+    }
+
+    .hero-figure figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: 0.6rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+
+    .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem 2rem;
+        margin-top: clamp(2.5rem, 5vw, 4rem);
+        padding-top: 1rem;
+        border-top: 1px solid var(--rule-strong);
+    }
+    .meta-label {
+        display: block;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+    .meta-value {
+        display: block;
+        margin-top: 0.2rem;
+        font-size: 0.88rem;
+        overflow-wrap: anywhere;
+    }
+
+    /* ---------- 走马条 ---------- */
+    .ticker {
+        padding-block: 0.85rem;
+        border-block: 1px solid var(--rule);
+        overflow: hidden;
+    }
+
+    .ticker-track {
+        display: flex;
+        width: max-content;
+        animation: ticker 46s linear infinite;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+
+    .ticker-seq {
+        display: flex;
+        align-items: center;
+        gap: 2.25rem;
+        padding-right: 2.25rem;
+        white-space: nowrap;
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-faint);
+    }
+    .tick-sep { color: var(--accent); }
+
+    @keyframes ticker {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    /* ---------- 章节 ---------- */
+    .section {
+        padding-block: clamp(3.5rem, 8vw, 7rem);
+    }
+    .section + .section { border-top: 1px solid var(--rule); }
+
+    .section-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--ink);
+    }
+    .section-heading {
+        display: flex;
+        align-items: baseline;
+        gap: 1.25rem;
+    }
+    .section-index {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.14em;
+        color: var(--accent);
+    }
+    .section-head h2 {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+        line-height: 1.05;
+        letter-spacing: 0.02em;
+    }
+    .section-note {
+        padding-bottom: 0.35rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.22em;
+        color: var(--ink-faint);
+    }
+
+    /* ---------- 关于 ---------- */
+    .about-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(250px, 0.85fr);
+        gap: clamp(2rem, 6vw, 5.5rem);
+        align-items: start;
+    }
+
+    .about-text p {
+        max-width: 60ch;
+        margin-bottom: 1.35em;
+        color: var(--ink-soft);
+    }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text .lead {
+        margin-bottom: 1.1em;
+        font-family: var(--serif);
+        font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+        line-height: 1.75;
+        color: var(--ink);
+    }
+
+    .factsheet {
+        padding-top: 0.7rem;
+        border-top: 1px solid var(--ink);
+    }
+    .fact-kicker {
+        margin-bottom: 0.35rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+    }
+    .fact-row {
+        display: grid;
+        grid-template-columns: 5.5rem minmax(0, 1fr);
+        gap: 1rem;
+        padding-block: 0.65rem;
+        border-bottom: 1px solid var(--rule);
+    }
+    .fact-row dt {
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+    }
+    .fact-row dd {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+    .fact-row dd a {
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .fact-row dd a:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+    }
+    .fact-updated {
+        margin-top: 1rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+    }
+
+    /* ---------- 技能 ---------- */
+    .tool-list { border-top: 1px solid var(--ink); }
+
+    .tool-row {
+        display: grid;
+        grid-template-columns: 2.8rem minmax(6.5rem, 9rem) minmax(0, 1fr) minmax(5rem, auto);
+        gap: clamp(0.8rem, 2.5vw, 2.25rem);
+        align-items: baseline;
+        padding: 1.4rem 0.75rem;
+        margin-inline: -0.75rem;
+        border-bottom: 1px solid var(--rule);
+        transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tool-row:hover {
+        background: var(--paper-2);
+        box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .tool-num {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+    }
+    .tool-name {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: 1.35rem;
+        line-height: 1.3;
+    }
+    .tool-desc {
+        font-size: 0.92rem;
+        line-height: 1.7;
+        color: var(--ink-soft);
+    }
+    .tool-tag {
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+        text-align: right;
+        white-space: nowrap;
+    }
+
+    /* ---------- 项目 ---------- */
+    .work-list { border-top: 1px solid var(--ink); }
+
+    .work-row {
+        display: grid;
+        grid-template-columns: 2.8rem minmax(0, 1fr) auto;
+        gap: clamp(0.8rem, 2.5vw, 2.25rem);
+        align-items: start;
+        padding: 1.9rem 0.75rem;
+        margin-inline: -0.75rem;
+        border-bottom: 1px solid var(--rule);
+        text-decoration: none;
+        transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .work-row:hover {
+        background: var(--paper-2);
+        box-shadow: inset 3px 0 0 var(--accent);
+    }
+    .work-num {
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        color: var(--ink-faint);
+    }
+    .work-title {
+        display: inline-block;
+        margin-bottom: 0.4rem;
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+        line-height: 1.3;
+    }
+    .work-row:hover .work-title {
+        text-decoration: underline;
+        text-decoration-color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 6px;
+    }
+    .work-desc {
+        max-width: 62ch;
+        font-size: 0.94rem;
+        color: var(--ink-soft);
+    }
+    .work-tags {
+        margin-top: 0.85rem;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-faint);
+    }
+    .work-go {
+        font-size: 1.35rem;
+        line-height: 1;
+        color: var(--ink-faint);
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .work-row:hover .work-go {
+        color: var(--accent);
+        transform: translate(3px, -3px);
+    }
+    .work-more { margin-top: 1.75rem; }
+    .work-more a {
+        padding-bottom: 0.25rem;
+        border-bottom: 1px solid var(--rule-strong);
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .work-more a:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- 联系 ---------- */
+    .contact {
+        position: relative;
+        overflow: hidden;
+        padding-block: clamp(3.5rem, 8vw, 7rem);
+        background: var(--contrast-bg);
+        color: var(--contrast-fg);
+    }
+    .contact::after {
+        content: "何";
+        position: absolute;
+        right: -0.06em;
+        bottom: -0.32em;
+        font-family: var(--serif);
+        font-size: clamp(14rem, 34vw, 30rem);
+        line-height: 1;
+        color: rgba(224, 113, 79, 0.07);
+        pointer-events: none;
+        user-select: none;
+    }
+    .contact-inner { position: relative; z-index: 1; }
+    .contact :focus-visible { outline-color: var(--accent-on-dark); }
+
+    .contact-kicker {
+        font-family: var(--mono);
+        font-size: 0.66rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--accent-on-dark);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(240px, 0.75fr);
+        gap: 1.5rem 3rem;
+        align-items: end;
+        margin-top: 1.2rem;
+    }
+
+    .contact-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(2.8rem, 7.5vw, 6rem);
+        line-height: 1.08;
+        letter-spacing: 0.01em;
+    }
+    .contact-title span { display: block; }
+    .contact-title span:last-child { color: var(--accent-on-dark); }
+
+    .contact-lede {
+        max-width: 30ch;
+        padding-bottom: 0.5rem;
+        font-size: 0.95rem;
+        line-height: 1.8;
+        color: rgba(244, 240, 230, 0.72);
+    }
+
+    .contact-mail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-top: clamp(2rem, 4vw, 3rem);
+        padding-block: 1.2rem;
+        border-block: 1px solid rgba(244, 240, 230, 0.32);
+        font-family: var(--serif);
+        font-size: clamp(1.35rem, 3.6vw, 2.6rem);
+        line-height: 1.2;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .contact-mail .arrow {
+        flex: none;
+        font-size: 0.8em;
+        transition: transform 0.25s ease;
+    }
+    .contact-mail:hover {
+        color: var(--accent-on-dark);
+        border-color: var(--accent-on-dark);
+    }
+    .contact-mail:hover .arrow { transform: translate(4px, -4px); }
+
+    .contact-foot {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+        margin-top: 1.5rem;
+        font-family: var(--mono);
+        font-size: 0.64rem;
+        letter-spacing: 0.12em;
+        color: rgba(244, 240, 230, 0.6);
+    }
+    .contact-social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+    }
+    .contact-social a {
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+    .contact-social a:hover { color: var(--accent-on-dark); }
+
+    /* ---------- 页脚 ---------- */
+    .footer { padding-block: 2rem 2.5rem; }
+
+    .footer-inner {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 1rem 2.5rem;
+        align-items: center;
+        font-family: var(--mono);
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-faint);
+    }
+    .footer-brand {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.35rem 1rem;
+    }
+    .footer-name {
+        font-family: var(--serif);
+        font-size: 0.9rem;
+        letter-spacing: 0.04em;
+        color: var(--ink);
+    }
+    .footer-built { text-align: center; }
+    .footer-quote {
+        justify-self: end;
+        font-family: var(--serif);
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+    }
+    html[lang="en-US"] .footer-quote { font-style: italic; }
+
+    /* ---------- 入场 ---------- */
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.7s cubic-bezier(0.22, 0.61, 0.36, 1),
+                    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .js .reveal.is-in {
+        opacity: 1;
+        transform: none;
+    }
+
+    /* ---------- 响应式 ---------- */
+    @media (max-width: 900px) {
+        .hero-grid { grid-template-columns: 1fr; }
+        .hero-figure {
+            width: min(100%, 340px);
+            margin-top: 2.5rem;
         }
-        
-        .nav-scrolled {
-            background-color: rgba(255, 255, 255, 0.95);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-            transition: all 0.3s ease;
+        .about-grid { grid-template-columns: 1fr; }
+        .contact-grid {
+            grid-template-columns: 1fr;
+            align-items: start;
         }
-        
-        .section {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
+        .contact-lede { padding-bottom: 0; }
+    }
+
+    @media (max-width: 760px) {
+        html { scroll-padding-top: 128px; }
+
+        .masthead-inner {
+            flex-wrap: wrap;
+            min-height: 0;
+            padding-block: 0.65rem 0.4rem;
+            row-gap: 0.5rem;
         }
-        
-        .section.visible {
+        .wordmark { order: 1; }
+        .lang { order: 2; margin-left: auto; }
+        .nav {
+            order: 3;
+            width: 100%;
+            justify-content: space-between;
+            gap: 0.4rem;
+            padding-top: 0.55rem;
+            border-top: 1px solid var(--rule);
+        }
+        .nav a {
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+        }
+
+
+        .hero-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+        .tool-row {
+            grid-template-columns: 2.4rem minmax(0, 1fr);
+            row-gap: 0.4rem;
+            align-items: start;
+            padding-block: 1.25rem;
+        }
+        .tool-num { grid-column: 1; grid-row: 1; }
+        .tool-name { grid-column: 2; grid-row: 1; }
+        .tool-desc { grid-column: 2; grid-row: 2; }
+        .tool-tag {
+            grid-column: 2;
+            grid-row: 3;
+            margin-top: 0.15rem;
+            text-align: left;
+            color: var(--accent);
+        }
+
+        .work-row {
+            grid-template-columns: 2.2rem minmax(0, 1fr) auto;
+            gap: 0.75rem;
+            padding-block: 1.5rem;
+        }
+
+        .footer-inner {
+            grid-template-columns: 1fr;
+            justify-items: start;
+            gap: 0.6rem;
+            text-align: left;
+        }
+        .footer-built,
+        .footer-quote {
+            justify-self: start;
+            text-align: left;
+        }
+
+        .contact-foot { display: block; }
+        .contact-note { margin-top: 0.8rem; }
+    }
+
+    @media (max-width: 560px) {
+        .hero-name { font-size: clamp(3.6rem, 16vw, 5rem); }
+        .hero-alias { font-size: 2rem; }
+        .seal { width: 1.75rem; height: 1.75rem; font-size: 0.9rem; }
+
+        .section-head { gap: 1rem; }
+        .section-heading { gap: 0.8rem; }
+        .section-head h2 { font-size: 1.8rem; }
+        .section-note { display: none; }
+
+        .ticker-seq {
+            gap: 1.5rem;
+            padding-right: 1.5rem;
+        }
+
+        .contact-title { font-size: 2.9rem; }
+        .contact-mail { font-size: 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .js .reveal {
             opacity: 1;
-            transform: translateY(0);
+            transform: none;
+            transition: none;
         }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            transition: all 0.3s ease;
-        }
-        
-        .btn-primary:hover {
-            background-color: #2563eb;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 15px -3px rgba(59, 130, 246, 0.3);
-        }
-        
-        .language-switcher {
-            position: relative;
-            cursor: pointer;
-        }
-        
-        .language-dropdown {
-            position: absolute;
-            top: 100%;
-            right: 0;
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            padding: 0.5rem 0;
-            min-width: 80px;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-        }
-        
-        .language-switcher:hover .language-dropdown {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .skill-card {
-            transition: all 0.3s ease;
-        }
-        
-        .skill-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-        
-        .project-card {
-            transition: all 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-        }
-    </style>
+        .ticker-track { animation: none; }
+        .ticker-seq--dup { display: none; }
+        .cta .arrow,
+        .work-go,
+        .contact-mail .arrow { transition: none; }
+    }
+</style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <nav id="navbar" class="fixed w-full top-0 z-50 py-4 px-6 md:px-12 transition-all duration-300">
-        <div class="container mx-auto flex justify-between items-center">
-            <a href="#" class="text-2xl font-bold text-blue-600">何欣雨 | Hayoko</a>
-            
-            <div class="flex items-center space-x-6">
-                <a href="#about" class="nav-link" data-lang-key="about">关于</a>
-                <a href="#skills" class="nav-link" data-lang-key="skills">技能</a>
-                <a href="#projects" class="nav-link" data-lang-key="projects">项目</a>
-                <a href="#contact" class="nav-link" data-lang-key="contact">联系</a>
-                
-                <div class="language-switcher">
-                    <button id="current-lang" class="flex items-center space-x-1">
-                        <span id="lang-text">中文</span>
-                        <i class="fas fa-chevron-down text-xs"></i>
-                    </button>
-                    <div class="language-dropdown">
-                        <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-lang="zh-CN">中文</a>
-                        <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-lang="en-US">English</a>
+    <a class="skip" href="#top" data-i18n="skip">跳到主要内容</a>
+
+    <header class="masthead">
+        <div class="wrap masthead-inner">
+            <a class="wordmark" href="#top" aria-label="何欣雨 Hayoko">
+                <span class="cn">何欣雨</span>
+                <span class="en">Hayoko</span>
+            </a>
+
+            <nav class="nav" aria-label="主导航" data-i18n-aria="nav.label">
+                <a href="#about" data-i18n="nav.about">关于</a>
+                <a href="#skills" data-i18n="nav.skills">技能</a>
+                <a href="#projects" data-i18n="nav.projects">项目</a>
+                <a href="#contact" data-i18n="nav.contact">联系</a>
+            </nav>
+
+            <div class="lang" role="group" aria-label="界面语言 / Language">
+                <button type="button" data-lang="zh-CN" aria-pressed="true" aria-label="中文">中</button>
+                <button type="button" data-lang="en-US" aria-pressed="false" aria-label="English">EN</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero wrap" aria-labelledby="hero-title">
+            <div class="hero-grid">
+                <div class="hero-main">
+                    <p class="hero-kicker">
+                        <span class="mark" aria-hidden="true"></span>
+                        <span data-i18n="hero.kicker">内容创作者 · FreeBSD 中文社区</span>
+                    </p>
+
+                    <h1 class="hero-title" id="hero-title">
+                        <span class="hero-name">何欣雨</span>
+                        <span class="hero-alias-row">
+                            <span class="hero-alias">Hayoko</span>
+                            <span class="seal" aria-hidden="true">何</span>
+                        </span>
+                    </h1>
+
+                    <p class="hero-lede" data-i18n="hero.lede">
+                        我写代码，也写字。喜欢计算机、医学和美剧，喜欢把复杂的事情讲清楚。
+                    </p>
+
+                    <div class="cta-row">
+                        <a class="cta" href="#contact">
+                            <span data-i18n="hero.ctaContact">写信给我</span>
+                            <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
+                        <a class="cta cta--muted" href="#projects">
+                            <span data-i18n="hero.ctaWork">看看做过什么</span>
+                            <span class="arrow" aria-hidden="true">↗</span>
+                        </a>
                     </div>
+                </div>
+
+                <figure class="hero-figure">
+                    <div class="photo-frame">
+                        <img src="my-photo-1.png" alt="何欣雨" data-i18n-alt="hero.photoAlt">
+                    </div>
+                    <figcaption>
+                        <span data-i18n="hero.figIndex">Fig. 01</span>
+                        <span data-i18n="hero.figPlace">安徽 · 2006</span>
+                    </figcaption>
+                </figure>
+            </div>
+
+            <div class="hero-meta">
+                <div>
+                    <span class="meta-label" data-i18n="hero.meta1Label">身份</span>
+                    <span class="meta-value" data-i18n="hero.meta1Value">内容创作者</span>
+                </div>
+                <div>
+                    <span class="meta-label" data-i18n="hero.meta2Label">社区</span>
+                    <span class="meta-value" data-i18n="hero.meta2Value">FreeBSD 中文社区</span>
+                </div>
+                <div>
+                    <span class="meta-label" data-i18n="hero.meta3Label">博客</span>
+                    <span class="meta-value" data-i18n="hero.meta3Value">blog.hayoko.cn</span>
+                </div>
+                <div>
+                    <span class="meta-label" data-i18n="hero.meta4Label">邮箱</span>
+                    <span class="meta-value" data-i18n="hero.meta4Value">hayoko@hayoko.cn</span>
+                </div>
+            </div>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+            <div class="ticker-track">
+                <div class="ticker-seq">
+                    <span data-i18n="ticker.computer">计算机</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.medicine">医学</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.tv">美剧</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.freebsd">FreeBSD</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.php">PHP</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.node">Node.js</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.content">内容创作</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.open">开源</span><span class="tick-sep">✦</span>
+                </div>
+                <div class="ticker-seq ticker-seq--dup">
+                    <span data-i18n="ticker.computer">计算机</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.medicine">医学</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.tv">美剧</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.freebsd">FreeBSD</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.php">PHP</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.node">Node.js</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.content">内容创作</span><span class="tick-sep">✦</span>
+                    <span data-i18n="ticker.open">开源</span><span class="tick-sep">✦</span>
                 </div>
             </div>
         </div>
-    </nav>
 
-    <!-- 英雄区域 -->
-    <section class="pt-32 pb-20 px-6 md:px-12 bg-gradient-to-br from-blue-50 to-indigo-50">
-        <div class="container mx-auto text-center">
-            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-                <span data-lang-key="hero.title">你好，我是何欣雨</span>
-                <span class="block text-blue-600" data-lang-key="hero.subtitle">Hayoko</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto" data-lang-key="hero.description">
-                内容创作者，FreeBSD中文社区成员，热爱计算机、医学和美剧
+        <section id="about" class="section wrap" aria-labelledby="about-title">
+            <div class="section-head reveal">
+                <div class="section-heading">
+                    <span class="section-index">01</span>
+                    <h2 id="about-title" data-i18n="about.title">关于</h2>
+                </div>
+                <span class="section-note">ABOUT</span>
+            </div>
+
+            <div class="about-grid reveal">
+                <div class="about-text">
+                    <p class="lead" data-i18n="about.lead">
+                        我是何欣雨，网上叫 Hayoko，2006 年出生在安徽。做过酒店前台，后来去写代码、做内容，现在是 FreeBSD 中文社区的一员。
+                    </p>
+                    <p data-i18n="about.p2">
+                        我喜欢三样东西：计算机、医学和美剧。一个在屏幕里，一个在身体里，一个在别人的故事里——它们都让我觉得，世界比想象中大一点。
+                    </p>
+                    <p data-i18n="about.blog">
+                        平时在 blog.hayoko.cn 写字：医学（药学、精神病学）、日常，还有折腾博客的日志。
+                    </p>
+                    <p data-i18n="about.p3">
+                        技术上还在路上：能用 HTML、CSS、JavaScript 独立做响应式页面，用 PHP 写过完整的文件上传系统，Node.js 和 AI 还在学。我不太会说漂亮话，这个页面也一样，尽量把事说清楚。
+                    </p>
+                </div>
+
+                <aside class="factsheet">
+                    <p class="fact-kicker" data-i18n="about.file">档案 / FILE</p>
+                    <dl>
+                        <div class="fact-row">
+                            <dt data-i18n="about.nameLabel">姓名</dt>
+                            <dd>何欣雨 / Hayoko</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.bornLabel">出生</dt>
+                            <dd data-i18n="about.bornValue">2006 · 中国安徽</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.roleLabel">身份</dt>
+                            <dd data-i18n="about.roleValue">内容创作者</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.communityLabel">社区</dt>
+                            <dd data-i18n="about.communityValue">FreeBSD 中文社区成员</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.expLabel">经历</dt>
+                            <dd data-i18n="about.expValue">酒店前台 · 销售 · 互联网运营</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.interestsLabel">兴趣</dt>
+                            <dd data-i18n="about.interestsValue">计算机 · 医学 · 美剧</dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.blogLabel">博客</dt>
+                            <dd><a href="https://blog.hayoko.cn/">blog.hayoko.cn</a></dd>
+                        </div>
+                        <div class="fact-row">
+                            <dt data-i18n="about.emailLabel">邮箱</dt>
+                            <dd><a href="mailto:hayoko@hayoko.cn">hayoko@hayoko.cn</a></dd>
+                        </div>
+                    </dl>
+                    <p class="fact-updated" data-i18n="about.updated">更新于 2026.12</p>
+                </aside>
+            </div>
+        </section>
+
+        <section id="skills" class="section wrap" aria-labelledby="skills-title">
+            <div class="section-head reveal">
+                <div class="section-heading">
+                    <span class="section-index">02</span>
+                    <h2 id="skills-title" data-i18n="skills.title">技能</h2>
+                </div>
+                <span class="section-note">TOOLBOX</span>
+            </div>
+
+            <div class="tool-list reveal">
+                <div class="tool-row">
+                    <span class="tool-num">01</span>
+                    <h3 class="tool-name" data-i18n="skills.front">前端</h3>
+                    <p class="tool-desc" data-i18n="skills.frontDesc">HTML、CSS、JavaScript，能独立完成响应式页面。</p>
+                    <span class="tool-tag" data-i18n="skills.frontTag">熟悉</span>
+                </div>
+                <div class="tool-row">
+                    <span class="tool-num">02</span>
+                    <h3 class="tool-name" data-i18n="skills.back">后端</h3>
+                    <p class="tool-desc" data-i18n="skills.backDesc">PHP 写过完整应用；Node.js 还在学。</p>
+                    <span class="tool-tag" data-i18n="skills.backTag">PHP / Node</span>
+                </div>
+                <div class="tool-row">
+                    <span class="tool-num">03</span>
+                    <h3 class="tool-name" data-i18n="skills.sys">系统</h3>
+                    <p class="tool-desc" data-i18n="skills.sysDesc">FreeBSD 中文社区成员，日常使用。</p>
+                    <span class="tool-tag">FreeBSD</span>
+                </div>
+                <div class="tool-row">
+                    <span class="tool-num">04</span>
+                    <h3 class="tool-name" data-i18n="skills.ai">AI</h3>
+                    <p class="tool-desc" data-i18n="skills.aiDesc">把模型接进实际工作流，边用边学。</p>
+                    <span class="tool-tag" data-i18n="skills.aiTag">学习中</span>
+                </div>
+                <div class="tool-row">
+                    <span class="tool-num">05</span>
+                    <h3 class="tool-name" data-i18n="skills.content">内容</h3>
+                    <p class="tool-desc" data-i18n="skills.contentDesc">在 blog.hayoko.cn 写医学、日常和折腾记录，持续输出。</p>
+                    <span class="tool-tag" data-i18n="skills.contentTag">长期</span>
+                </div>
+                <div class="tool-row">
+                    <span class="tool-num">06</span>
+                    <h3 class="tool-name" data-i18n="skills.business">业务</h3>
+                    <p class="tool-desc" data-i18n="skills.businessDesc">酒店前台、销售、互联网运营的一线经验。</p>
+                    <span class="tool-tag" data-i18n="skills.businessTag">跨领域</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section wrap" aria-labelledby="projects-title">
+            <div class="section-head reveal">
+                <div class="section-heading">
+                    <span class="section-index">03</span>
+                    <h2 id="projects-title" data-i18n="projects.title">项目</h2>
+                </div>
+                <span class="section-note">SELECTED WORK</span>
+            </div>
+
+            <div class="work-list reveal">
+                <a class="work-row" href="https://github.com/hayoko2006" target="_blank" rel="noopener noreferrer" data-i18n-aria="projects.viewFileupload" aria-label="在 GitHub 上查看 Fileupload">
+                    <span class="work-num">01</span>
+                    <div class="work-main">
+                        <h3 class="work-title">Fileupload</h3>
+                        <p class="work-desc" data-i18n="projects.fileuploadDesc">
+                            基于 PHP 的文件上传系统，可以当简易云存储或备份用。最初是为公司内部文档扫描归档做的。
+                        </p>
+                        <p class="work-tags" data-i18n="projects.fileuploadTags">PHP · 文件上传 · 云存储</p>
+                    </div>
+                    <span class="work-go" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="work-row" href="https://hayoko.cn" target="_blank" rel="noopener noreferrer" data-i18n-aria="projects.viewSite" aria-label="访问 hayoko.cn 上的个人主页">
+                    <span class="work-num">02</span>
+                    <div class="work-main">
+                        <h3 class="work-title">个人主页</h3>
+                        <p class="work-desc" data-i18n="projects.siteDesc">
+                            你正在看的这个页面。原生 HTML 和 CSS 手写，没有框架，支持中英切换。
+                        </p>
+                        <p class="work-tags" data-i18n="projects.siteTags">HTML · CSS · 手写</p>
+                    </div>
+                    <span class="work-go" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="work-row" href="https://blog.hayoko.cn/" target="_blank" rel="noopener noreferrer" data-i18n-aria="projects.viewBlog" aria-label="访问 Hayoko 的博客">
+                    <span class="work-num">03</span>
+                    <div class="work-main">
+                        <h3 class="work-title" data-i18n="projects.blogTitle">博客</h3>
+                        <p class="work-desc" data-i18n="projects.blogDesc">
+                            用 Hexo 搭的个人博客，部署在 GitHub Pages，写医学、日常和折腾记录。
+                        </p>
+                        <p class="work-tags" data-i18n="projects.blogTags">Hexo · GitHub Pages · 写作</p>
+                    </div>
+                    <span class="work-go" aria-hidden="true">↗</span>
+                </a>
+            </div>
+
+            <p class="work-more">
+                <a href="https://github.com/hayoko2006" target="_blank" rel="noopener noreferrer">
+                    <span data-i18n="projects.more">更多代码在 GitHub</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
             </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contact" class="btn-primary text-white px-8 py-3 rounded-full font-medium">
-                    <span data-lang-key="hero.contact">联系我</span>
+        </section>
+
+        <section id="contact" class="contact" aria-labelledby="contact-title">
+            <div class="wrap contact-inner">
+                <p class="contact-kicker" data-i18n="contact.kicker">04 / 联系</p>
+
+                <div class="contact-grid">
+                    <h2 class="contact-title" id="contact-title">
+                        <span data-i18n="contact.line1">有想法，</span>
+                        <span data-i18n="contact.line2">就写信。</span>
+                    </h2>
+                    <p class="contact-lede" data-i18n="contact.lede">
+                        合作、约稿、技术问题，或者只是想打个招呼，都欢迎。
+                    </p>
+                </div>
+
+                <a class="contact-mail" href="mailto:hayoko@hayoko.cn">
+                    <span>hayoko@hayoko.cn</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
                 </a>
-                <a href="#projects" class="bg-white text-blue-600 border border-blue-600 px-8 py-3 rounded-full font-medium hover:bg-blue-50 transition-all duration-300">
-                    <span data-lang-key="hero.projects">查看项目</span>
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- 关于我 -->
-    <section id="about" class="py-20 px-6 md:px-12 section">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-lang-key="about.title">关于我</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                <div class="order-2 md:order-1">
-                    <h3 class="text-2xl font-semibold mb-4" data-lang-key="about.personal">个人信息</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-user-circle text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.name">中文名：何欣雨</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-globe text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.website">个人主页：hayoko.cn</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-birthday-cake text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.birth">出生日期：2006年</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-map-marker-alt text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.birthplace">出生地：中国安徽</span>
-                        </li>
-                    </ul>
-                    
-                    <h3 class="text-2xl font-semibold mt-8 mb-4" data-lang-key="about.experience">个人经历</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-briefcase text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.creator">内容创作者</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-hotel text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.hotel">曾做过酒店前台</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-code text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.freebsd">FreeBSD中文社区成员</span>
-                        </li>
-                    </ul>
-                    
-                    <h3 class="text-2xl font-semibold mt-8 mb-4" data-lang-key="about.interests">兴趣爱好</h3>
-                    <ul class="space-y-3">
-                        <li class="flex items-center">
-                            <i class="fas fa-laptop-code text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.computer">计算机</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-heartbeat text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.medicine">医学</span>
-                        </li>
-                        <li class="flex items-center">
-                            <i class="fas fa-tv text-blue-600 mr-3"></i>
-                            <span data-lang-key="about.tv">看美剧</span>
-                        </li>
-                    </ul>
-                </div>
-                
-                <div class="order-1 md:order-2 flex flex-col items-center">
-                    <div class="w-64 h-64 mb-6 rounded-full overflow-hidden border-4 border-blue-600 shadow-lg">
-                        <img src="my-photo-1.png" alt="何欣雨" class="w-full h-full object-cover">
+                <div class="contact-foot">
+                    <div class="contact-social">
+                        <a href="https://blog.hayoko.cn/" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.blog">博客</span> <span aria-hidden="true">↗</span></a>
+                        <a href="https://github.com/hayoko2006" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                        <a href="https://hayoko.cn" target="_blank" rel="noopener noreferrer">hayoko.cn <span aria-hidden="true">↗</span></a>
+                        <a href="#top" data-i18n="contact.top">回到顶部 ↑</a>
                     </div>
-                    <div class="bg-white p-8 rounded-xl shadow-lg w-full">
-                        <h3 class="text-2xl font-semibold mb-6" data-lang-key="about.bio">个人简介</h3>
-                        <p class="text-gray-700 mb-6" data-lang-key="about.bio1">
-                            嗨，我是何欣雨（Hayoko），一名充满激情的软件开发人员，拥有酒店管理、销售和互联网运营的多元化专业背景。我是FreeBSD中文社区的成员，喜欢为开源项目做贡献。
-                        </p>
-                        <p class="text-gray-700 mb-6" data-lang-key="about.bio2">
-                            我的兴趣包括计算机科学、医学和美国电视节目。目前我正在从事Web开发项目并探索AI应用，同时学习Node.js和AI技术。
-                        </p>
-                        <p class="text-gray-700" data-lang-key="about.bio3">
-                            凭借我多元化的背景，我为技术解决方案带来了独特的视角，这些解决方案架起了业务和技术之间的桥梁。
-                        </p>
-                    </div>
+                    <p class="contact-note" data-i18n="contact.note">写信是最快找到我的方式。</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- 技能展示 -->
-    <section id="skills" class="py-20 px-6 md:px-12 bg-gray-50 section">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-lang-key="skills.title">技术技能</h2>
-            
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.web">Web开发</h3>
-                    <p class="text-gray-600" data-lang-key="skills.webDesc">
-                        熟悉HTML5、CSS3、JavaScript等前端技术，能够构建响应式网站。
-                    </p>
-                </div>
-                
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fab fa-php"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.php">PHP</h3>
-                    <p class="text-gray-600" data-lang-key="skills.phpDesc">
-                        能够开发PHP应用，包括文件上传系统等功能。
-                    </p>
-                </div>
-                
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fab fa-node-js"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.node">Node.js</h3>
-                    <p class="text-gray-600" data-lang-key="skills.nodeDesc">
-                        正在学习Node.js技术，探索后端开发。
-                    </p>
-                </div>
-                
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fab fa-freebsd"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.freebsd">FreeBSD</h3>
-                    <p class="text-gray-600" data-lang-key="skills.freebsdDesc">
-                        FreeBSD中文社区成员，熟悉FreeBSD系统。
-                    </p>
-                </div>
-                
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fas fa-robot"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.ai">AI技术</h3>
-                    <p class="text-gray-600" data-lang-key="skills.aiDesc">
-                        正在学习AI技术，探索AI在Web开发中的应用。
-                    </p>
-                </div>
-                
-                <div class="skill-card bg-white p-6 rounded-xl shadow-md">
-                    <div class="text-blue-600 text-4xl mb-4">
-                        <i class="fas fa-business-time"></i>
-                    </div>
-                    <h3 class="text-xl font-semibold mb-2" data-lang-key="skills.business">业务技能</h3>
-                    <p class="text-gray-600" data-lang-key="skills.businessDesc">
-                        拥有酒店管理、销售和互联网运营的专业背景。
-                    </p>
-                </div>
+    <footer class="footer">
+        <div class="wrap footer-inner">
+            <div class="footer-brand">
+                <span class="footer-name">何欣雨 / Hayoko</span>
+                <span data-i18n="footer.copy">© 2006–现在 何欣雨</span>
             </div>
-        </div>
-    </section>
-
-    <!-- 项目经验 -->
-    <section id="projects" class="py-20 px-6 md:px-12 section">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-lang-key="projects.title">项目经验</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div class="project-card bg-white p-6 rounded-xl shadow-md">
-                    <h3 class="text-2xl font-semibold mb-4">Fileupload</h3>
-                    <p class="text-gray-600 mb-4" data-lang-key="projects.fileupload">
-                        一个基于PHP的开源文件上传系统，可用作简单的云存储或备份工具。最初设计用于公司内部文档扫描和归档。
-                    </p>
-                    <div class="flex items-center space-x-3">
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">PHP</span>
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">文件上传</span>
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">云存储</span>
-                    </div>
-                </div>
-                
-                <div class="project-card bg-white p-6 rounded-xl shadow-md">
-                    <h3 class="text-2xl font-semibold mb-4">个人主页</h3>
-                    <p class="text-gray-600 mb-4" data-lang-key="projects.website">
-                        个人作品集网站，展示个人信息、技能和项目经验，支持中英文双语切换。
-                    </p>
-                    <div class="flex items-center space-x-3">
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">HTML5</span>
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">Tailwind CSS</span>
-                        <span class="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded">响应式设计</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 联系方式 -->
-    <section id="contact" class="py-20 px-6 md:px-12 bg-gradient-to-br from-blue-50 to-indigo-50 section">
-        <div class="container mx-auto">
-            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center" data-lang-key="contact.title">联系我</h2>
-            
-            <div class="max-w-3xl mx-auto bg-white p-8 rounded-xl shadow-lg">
-                <div class="space-y-6">
-                    <div class="flex items-center">
-                        <div class="text-blue-600 text-3xl mr-4">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold" data-lang-key="contact.email">邮箱</h3>
-                            <p class="text-gray-600">hayoko@hayoko.cn</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center">
-                        <div class="text-blue-600 text-3xl mr-4">
-                            <i class="fas fa-globe"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold" data-lang-key="contact.website">个人主页</h3>
-                            <p class="text-gray-600">https://hayoko.cn</p>
-                        </div>
-                    </div>
-                    
-                    <div class="flex items-center">
-                        <div class="text-blue-600 text-3xl mr-4">
-                            <i class="fab fa-github"></i>
-                        </div>
-                        <div>
-                            <h3 class="text-lg font-semibold" data-lang-key="contact.github">GitHub</h3>
-                            <p class="text-gray-600">https://github.com/hayoko2006</p>
-                        </div>
-                    </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- 页脚 -->
-    <footer class="bg-gray-900 text-white py-10 px-6 md:px-12">
-        <div class="container mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-center">
-                <div class="mb-6 md:mb-0">
-                    <h3 class="text-2xl font-bold">何欣雨 | Hayoko</h3>
-                    <p class="text-gray-400 mt-2" data-lang-key="footer.copyright">© 2006-现在 何欣雨</p>
-                </div>
-                <div class="flex space-x-6">
-                    <a href="https://github.com/hayoko2006" class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fab fa-github text-2xl"></i>
-                    </a>
-                    <a href="https://hayoko.cn" class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fas fa-globe text-2xl"></i>
-                    </a>
-                    <a href="mailto:hayoko@hayoko.cn" class="text-gray-400 hover:text-white transition-colors">
-                        <i class="fas fa-envelope text-2xl"></i>
-                    </a>
-                </div>
-            </div>
-            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-                <p data-lang-key="footer.quote">💗做一个清醒且高认知的现代人💗</p>
-            </div>
+            <p class="footer-built" data-i18n="footer.built">本站手写 HTML / CSS，没有框架。</p>
+            <p class="footer-quote" data-i18n="footer.quote">做一个清醒且高认知的现代人。</p>
         </div>
     </footer>
 
     <script>
-        // 导航栏滚动效果
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('nav-scrolled');
-            } else {
-                navbar.classList.remove('nav-scrolled');
-            }
-        });
+    (function () {
+        'use strict';
 
-        // 滚动动画
-        const sections = document.querySelectorAll('.section');
-        
-        function checkVisibility() {
-            sections.forEach(section => {
-                const rect = section.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
-                
-                if (rect.top < windowHeight * 0.85 && rect.bottom > 0) {
-                    section.classList.add('visible');
-                }
-            });
-        }
-        
-        window.addEventListener('scroll', checkVisibility);
-        window.addEventListener('load', checkVisibility);
-
-        // 语言切换
-        const translations = {
+        var I18N = {
             'zh-CN': {
-                'about': '关于',
-                'skills': '技能',
-                'projects': '项目',
-                'contact': '联系',
-                'hero.title': '你好，我是何欣雨',
-                'hero.subtitle': 'Hayoko',
-                'hero.description': '内容创作者，FreeBSD中文社区成员，热爱计算机、医学和美剧',
-                'hero.contact': '联系我',
-                'hero.projects': '查看项目',
-                'about.title': '关于我',
-                'about.personal': '个人信息',
-                'about.name': '中文名：何欣雨',
-                'about.website': '个人主页：hayoko.cn',
-                'about.birth': '出生日期：2006年',
-                'about.birthplace': '出生地：中国安徽',
-                'about.experience': '个人经历',
-                'about.creator': '内容创作者',
-                'about.hotel': '曾做过酒店前台',
-                'about.freebsd': 'FreeBSD中文社区成员',
-                'about.interests': '兴趣爱好',
-                'about.computer': '计算机',
-                'about.medicine': '医学',
-                'about.tv': '看美剧',
-                'about.bio': '个人简介',
-                'about.bio1': '嗨，我是何欣雨（Hayoko），一名充满激情的软件开发人员，拥有酒店管理、销售和互联网运营的多元化专业背景。我是FreeBSD中文社区的成员，喜欢为开源项目做贡献。',
-                'about.bio2': '我的兴趣包括计算机科学、医学和美国电视节目。目前我正在从事Web开发项目并探索AI应用，同时学习Node.js和AI技术。',
-                'about.bio3': '凭借我多元化的背景，我为技术解决方案带来了独特的视角，这些解决方案架起了业务和技术之间的桥梁。',
-                'skills.title': '技术技能',
-                'skills.web': 'Web开发',
-                'skills.webDesc': '熟悉HTML5、CSS3、JavaScript等前端技术，能够构建响应式网站。',
-                'skills.php': 'PHP',
-                'skills.phpDesc': '能够开发PHP应用，包括文件上传系统等功能。',
-                'skills.node': 'Node.js',
-                'skills.nodeDesc': '正在学习Node.js技术，探索后端开发。',
-                'skills.freebsd': 'FreeBSD',
-                'skills.freebsdDesc': 'FreeBSD中文社区成员，熟悉FreeBSD系统。',
-                'skills.ai': 'AI技术',
-                'skills.aiDesc': '正在学习AI技术，探索AI在Web开发中的应用。',
-                'skills.business': '业务技能',
-                'skills.businessDesc': '拥有酒店管理、销售和互联网运营的专业背景。',
-                'projects.title': '项目经验',
-                'projects.fileupload': '一个基于PHP的开源文件上传系统，可用作简单的云存储或备份工具。最初设计用于公司内部文档扫描和归档。',
-                'projects.website': '个人作品集网站，展示个人信息、技能和项目经验，支持中英文双语切换。',
-                'contact.title': '联系我',
-                'contact.email': '邮箱',
-                'contact.website': '个人主页',
-                'contact.github': 'GitHub',
-
-                'footer.copyright': '© 2006-现在 何欣雨',
-                'footer.quote': '💗做一个高认知的人💗'
+                'skip': '跳到主要内容',
+                'meta.title': '何欣雨 — Hayoko',
+                'meta.description': '何欣雨（Hayoko），内容创作者，FreeBSD 中文社区成员。写代码，也写字。计算机、医学、美剧。博客：blog.hayoko.cn。',
+                'nav.label': '主导航',
+                'nav.about': '关于',
+                'nav.skills': '技能',
+                'nav.projects': '项目',
+                'nav.contact': '联系',
+                'hero.kicker': '内容创作者 · FreeBSD 中文社区',
+                'hero.lede': '我写代码，也写字。喜欢计算机、医学和美剧，喜欢把复杂的事情讲清楚。',
+                'hero.ctaContact': '写信给我',
+                'hero.ctaWork': '看看做过什么',
+                'hero.photoAlt': '何欣雨的照片',
+                'hero.figIndex': 'Fig. 01',
+                'hero.figPlace': '安徽 · 2006',
+                'hero.meta1Label': '身份',
+                'hero.meta1Value': '内容创作者',
+                'hero.meta2Label': '社区',
+                'hero.meta2Value': 'FreeBSD 中文社区',
+                'hero.meta3Label': '博客',
+                'hero.meta3Value': 'blog.hayoko.cn',
+                'hero.meta4Label': '邮箱',
+                'hero.meta4Value': 'hayoko@hayoko.cn',
+                'ticker.computer': '计算机',
+                'ticker.medicine': '医学',
+                'ticker.tv': '美剧',
+                'ticker.freebsd': 'FreeBSD',
+                'ticker.php': 'PHP',
+                'ticker.node': 'Node.js',
+                'ticker.content': '内容创作',
+                'ticker.open': '开源',
+                'about.title': '关于',
+                'about.lead': '我是何欣雨，网上叫 Hayoko，2006 年出生在安徽。做过酒店前台，后来去写代码、做内容，现在是 FreeBSD 中文社区的一员。',
+                'about.p2': '我喜欢三样东西：计算机、医学和美剧。一个在屏幕里，一个在身体里，一个在别人的故事里——它们都让我觉得，世界比想象中大一点。',
+                'about.blog': '平时在 blog.hayoko.cn 写字：医学（药学、精神病学）、日常，还有折腾博客的日志。',
+                'about.p3': '技术上还在路上：能用 HTML、CSS、JavaScript 独立做响应式页面，用 PHP 写过完整的文件上传系统，Node.js 和 AI 还在学。我不太会说漂亮话，这个页面也一样，尽量把事说清楚。',
+                'about.file': '档案 / FILE',
+                'about.nameLabel': '姓名',
+                'about.bornLabel': '出生',
+                'about.bornValue': '2006 · 中国安徽',
+                'about.roleLabel': '身份',
+                'about.roleValue': '内容创作者',
+                'about.communityLabel': '社区',
+                'about.communityValue': 'FreeBSD 中文社区成员',
+                'about.expLabel': '经历',
+                'about.expValue': '酒店前台 · 销售 · 互联网运营',
+                'about.interestsLabel': '兴趣',
+                'about.interestsValue': '计算机 · 医学 · 美剧',
+                'about.blogLabel': '博客',
+                'about.emailLabel': '邮箱',
+                'about.updated': '更新于 2026.12',
+                'skills.title': '技能',
+                'skills.front': '前端',
+                'skills.frontDesc': 'HTML、CSS、JavaScript，能独立完成响应式页面。',
+                'skills.frontTag': '熟悉',
+                'skills.back': '后端',
+                'skills.backDesc': 'PHP 写过完整应用；Node.js 还在学。',
+                'skills.backTag': 'PHP / Node',
+                'skills.sys': '系统',
+                'skills.sysDesc': 'FreeBSD 中文社区成员，日常使用。',
+                'skills.ai': 'AI',
+                'skills.aiDesc': '把模型接进实际工作流，边用边学。',
+                'skills.aiTag': '学习中',
+                'skills.content': '内容',
+                'skills.contentDesc': '在 blog.hayoko.cn 写医学、日常和折腾记录，持续输出。',
+                'skills.contentTag': '长期',
+                'skills.business': '业务',
+                'skills.businessDesc': '酒店前台、销售、互联网运营的一线经验。',
+                'skills.businessTag': '跨领域',
+                'projects.title': '项目',
+                'projects.fileuploadDesc': '基于 PHP 的文件上传系统，可以当简易云存储或备份用。最初是为公司内部文档扫描归档做的。',
+                'projects.fileuploadTags': 'PHP · 文件上传 · 云存储',
+                'projects.siteDesc': '你正在看的这个页面。原生 HTML 和 CSS 手写，没有框架，支持中英切换。',
+                'projects.siteTags': 'HTML · CSS · 手写',
+                'projects.blogTitle': '博客',
+                'projects.blogDesc': '用 Hexo 搭的个人博客，部署在 GitHub Pages，写医学、日常和折腾记录。',
+                'projects.blogTags': 'Hexo · GitHub Pages · 写作',
+                'projects.viewBlog': '访问 Hayoko 的博客',
+                'projects.more': '更多代码在 GitHub',
+                'projects.viewFileupload': '在 GitHub 上查看 Fileupload',
+                'projects.viewSite': '访问 hayoko.cn 上的个人主页',
+                'contact.kicker': '04 / 联系',
+                'contact.line1': '有想法，',
+                'contact.line2': '就写信。',
+                'contact.blog': '博客',
+                'contact.lede': '合作、约稿、技术问题，或者只是想打个招呼，都欢迎。',
+                'contact.note': '写信是最快找到我的方式。',
+                'contact.top': '回到顶部 ↑',
+                'footer.copy': '© 2006–现在 何欣雨',
+                'footer.built': '本站手写 HTML / CSS，没有框架。',
+                'footer.quote': '做一个清醒且高认知的现代人。'
             },
             'en-US': {
-                'about': 'About',
-                'skills': 'Skills',
-                'projects': 'Projects',
-                'contact': 'Contact',
-                'hero.title': 'Hello, I am Hayoko',
-                'hero.subtitle': '何欣雨',
-                'hero.description': 'Content creator, member of FreeBSD Chinese community, passionate about computer science, medicine, and American TV shows',
-                'hero.contact': 'Contact Me',
-                'hero.projects': 'View Projects',
-                'about.title': 'About Me',
-                'about.personal': 'Personal Information',
-                'about.name': 'Chinese Name: 何欣雨',
-                'about.website': 'Personal Website: hayoko.cn',
-                'about.birth': 'Date of Birth: 2006',
-                'about.birthplace': 'Birthplace: Anhui, China',
-                'about.experience': 'Personal Experience',
-                'about.creator': 'Content Creator',
-                'about.hotel': 'Former Hotel Receptionist',
-                'about.freebsd': 'Member of FreeBSD Chinese Community',
-                'about.interests': 'Interests',
-                'about.computer': 'Computer Science',
-                'about.medicine': 'Medicine',
-                'about.tv': 'Watching American TV Shows',
-                'about.bio': 'Biography',
-                'about.bio1': 'Hi, I\'m Hayoko, a passionate software developer with diverse professional background in hotel management, sales, and internet operations. I\'m a member of the FreeBSD Chinese community and enjoy contributing to open source projects.',
-                'about.bio2': 'My interests include computer science, medicine, and American TV shows. Currently, I\'m working on web development projects and exploring AI applications, while learning Node.js and AI technologies.',
-                'about.bio3': 'With my diverse background, I bring unique perspectives to tech solutions that bridge business and technology.',
-                'skills.title': 'Technical Skills',
-                'skills.web': 'Web Development',
-                'skills.webDesc': 'Familiar with HTML5, CSS3, JavaScript and other front-end technologies, capable of building responsive websites.',
-                'skills.php': 'PHP',
-                'skills.phpDesc': 'Able to develop PHP applications, including file upload systems and other functions.',
-                'skills.node': 'Node.js',
-                'skills.nodeDesc': 'Learning Node.js technology and exploring back-end development.',
-                'skills.freebsd': 'FreeBSD',
-                'skills.freebsdDesc': 'Member of FreeBSD Chinese community, familiar with FreeBSD system.',
-                'skills.ai': 'AI Technology',
-                'skills.aiDesc': 'Learning AI technology and exploring its applications in web development.',
-                'skills.business': 'Business Skills',
-                'skills.businessDesc': 'Professional background in hotel management, sales, and internet operations.',
-                'projects.title': 'Project Experience',
-                'projects.fileupload': 'An open-source PHP-based file upload system that can be used as a simple cloud storage or backup tool. Originally designed for internal company document scanning and archiving.',
-                'projects.website': 'Personal portfolio website showcasing personal information, skills, and project experience, supporting bilingual switching between Chinese and English.',
-                'contact.title': 'Contact Me',
-                'contact.email': 'Email',
-                'contact.website': 'Website',
-                'contact.github': 'GitHub',
-
-                'footer.copyright': '© 2006-Present Hayoko',
-                'footer.quote': '💗Be a person with high cognition💗'
+                'skip': 'Skip to content',
+                'meta.title': 'Hayoko — 何欣雨',
+                'meta.description': 'Hayoko (何欣雨) — content creator and member of the Chinese FreeBSD community. Code, words, computers, medicine and American TV. Blog: blog.hayoko.cn.',
+                'nav.label': 'Main navigation',
+                'nav.about': 'About',
+                'nav.skills': 'Skills',
+                'nav.projects': 'Work',
+                'nav.contact': 'Contact',
+                'hero.kicker': 'Content creator · FreeBSD Chinese community',
+                'hero.lede': 'I write code and I write words. Into computers, medicine and American TV — and into making complicated things clear.',
+                'hero.ctaContact': 'Write to me',
+                'hero.ctaWork': 'See what I’ve built',
+                'hero.photoAlt': 'Portrait of Hayoko',
+                'hero.figIndex': 'Fig. 01',
+                'hero.figPlace': 'Anhui · 2006',
+                'hero.meta1Label': 'Role',
+                'hero.meta1Value': 'Content creator',
+                'hero.meta2Label': 'Community',
+                'hero.meta2Value': 'FreeBSD Chinese community',
+                'hero.meta3Label': 'Blog',
+                'hero.meta3Value': 'blog.hayoko.cn',
+                'hero.meta4Label': 'Email',
+                'hero.meta4Value': 'hayoko@hayoko.cn',
+                'ticker.computer': 'Computers',
+                'ticker.medicine': 'Medicine',
+                'ticker.tv': 'American TV',
+                'ticker.freebsd': 'FreeBSD',
+                'ticker.php': 'PHP',
+                'ticker.node': 'Node.js',
+                'ticker.content': 'Content',
+                'ticker.open': 'Open source',
+                'about.title': 'About',
+                'about.lead': 'I’m Hayoko (何欣雨), born in Anhui in 2006. I worked a hotel front desk before moving into code and content. These days I’m part of the Chinese FreeBSD community.',
+                'about.p2': 'Three things I keep coming back to: computers, medicine and American TV. One lives on a screen, one inside the body, one in other people’s stories — each one makes the world feel a little bigger than I thought.',
+                'about.blog': 'I write on blog.hayoko.cn about medicine (pharmacy and psychiatry), daily life, and the logs of tinkering with the blog itself.',
+                'about.p3': 'I’m still learning. I can build responsive pages with HTML, CSS and JavaScript, I’ve written a complete file-upload system in PHP, and Node.js and AI are ongoing. I’m not much for fancy words, and this page tries not to use them.',
+                'about.file': 'FACT SHEET',
+                'about.nameLabel': 'Name',
+                'about.bornLabel': 'Born',
+                'about.bornValue': '2006 · Anhui, China',
+                'about.roleLabel': 'Role',
+                'about.roleValue': 'Content creator',
+                'about.communityLabel': 'Community',
+                'about.communityValue': 'FreeBSD Chinese community member',
+                'about.expLabel': 'Background',
+                'about.expValue': 'Hotel front desk · Sales · Internet operations',
+                'about.interestsLabel': 'Interests',
+                'about.interestsValue': 'Computers · Medicine · American TV',
+                'about.blogLabel': 'Blog',
+                'about.emailLabel': 'Email',
+                'about.updated': 'Updated Dec 2026',
+                'skills.title': 'Skills',
+                'skills.front': 'Front-end',
+                'skills.frontDesc': 'HTML, CSS and JavaScript — I can build a responsive page end to end.',
+                'skills.frontTag': 'Comfortable',
+                'skills.back': 'Back-end',
+                'skills.backDesc': 'I’ve shipped a full app in PHP; Node.js is still a work in progress.',
+                'skills.backTag': 'PHP / Node',
+                'skills.sys': 'Systems',
+                'skills.sysDesc': 'Member of the Chinese FreeBSD community; I use it daily.',
+                'skills.ai': 'AI',
+                'skills.aiDesc': 'Plugging models into real workflows, learning by doing.',
+                'skills.aiTag': 'Learning',
+                'skills.content': 'Content',
+                'skills.contentDesc': 'Writing about medicine, daily life and tinkering on blog.hayoko.cn.',
+                'skills.contentTag': 'Ongoing',
+                'skills.business': 'Business',
+                'skills.businessDesc': 'Front-line experience in hotel reception, sales and internet operations.',
+                'skills.businessTag': 'Cross-domain',
+                'projects.title': 'Work',
+                'projects.fileuploadDesc': 'A PHP-based file upload system that works as simple cloud storage or backup. Originally built for scanning and archiving documents inside a company.',
+                'projects.fileuploadTags': 'PHP · File upload · Cloud storage',
+                'projects.siteDesc': 'The page you’re reading. Hand-written HTML and CSS, no framework, with a Chinese/English switch.',
+                'projects.siteTags': 'HTML · CSS · Hand-written',
+                'projects.blogTitle': 'Blog',
+                'projects.blogDesc': 'A personal blog built with Hexo and deployed on GitHub Pages — medicine, daily life, and notes on tinkering.',
+                'projects.blogTags': 'Hexo · GitHub Pages · Writing',
+                'projects.viewBlog': 'Visit Hayoko’s blog',
+                'projects.more': 'More code on GitHub',
+                'projects.viewFileupload': 'View Fileupload on GitHub',
+                'projects.viewSite': 'View the personal site at hayoko.cn',
+                'contact.kicker': '04 / Contact',
+                'contact.line1': 'Have an idea?',
+                'contact.line2': 'Write to me.',
+                'contact.blog': 'Blog',
+                'contact.lede': 'Work, writing, technical questions — or just to say hello.',
+                'contact.note': 'Email is the fastest way to reach me.',
+                'contact.top': 'Back to top ↑',
+                'footer.copy': '© 2006–Present · Hayoko',
+                'footer.built': 'Hand-built with HTML and CSS. No framework.',
+                'footer.quote': 'Stay clear-eyed. Stay curious.'
             }
         };
 
-        function changeLanguage(lang) {
-            document.documentElement.lang = lang;
-            document.getElementById('lang-text').textContent = lang === 'zh-CN' ? '中文' : 'English';
-            
-            const elements = document.querySelectorAll('[data-lang-key]');
-            elements.forEach(element => {
-                const key = element.getAttribute('data-lang-key');
-                if (translations[lang][key]) {
-                    element.textContent = translations[lang][key];
-                }
+        var root = document.documentElement;
+        var metaDescription = document.querySelector('meta[name="description"]');
+        var langButtons = Array.prototype.slice.call(document.querySelectorAll('.lang button'));
+        var STORAGE_KEY = 'hayoko-lang';
+
+        function applyLanguage(lang) {
+            var dict = I18N[lang] || I18N['zh-CN'];
+            root.lang = lang;
+            document.title = dict['meta.title'];
+            if (metaDescription) metaDescription.setAttribute('content', dict['meta.description']);
+
+            document.querySelectorAll('[data-i18n]').forEach(function (el) {
+                var value = dict[el.getAttribute('data-i18n')];
+                if (value != null) el.textContent = value;
             });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+                var value = dict[el.getAttribute('data-i18n-aria')];
+                if (value) el.setAttribute('aria-label', value);
+            });
+
+            document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+                var value = dict[el.getAttribute('data-i18n-alt')];
+                if (value) el.setAttribute('alt', value);
+            });
+
+            langButtons.forEach(function (btn) {
+                btn.setAttribute('aria-pressed', String(btn.getAttribute('data-lang') === lang));
+            });
+
+            try { localStorage.setItem(STORAGE_KEY, lang); } catch (err) {}
         }
 
-        // 语言切换事件
-        document.querySelectorAll('.language-dropdown a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const lang = this.getAttribute('data-lang');
-                changeLanguage(lang);
+        langButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                applyLanguage(btn.getAttribute('data-lang'));
             });
         });
 
-        // 平滑滚动
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
+        var initialLang = 'zh-CN';
+        try {
+            var saved = localStorage.getItem(STORAGE_KEY);
+            if (saved === 'zh-CN' || saved === 'en-US') initialLang = saved;
+        } catch (err) {}
+        applyLanguage(initialLang);
+
+        // 导航高亮
+        var navLinks = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+        var spySections = navLinks.map(function (link) {
+            return document.querySelector(link.getAttribute('href'));
+        }).filter(Boolean);
+
+        if ('IntersectionObserver' in window && spySections.length) {
+            var spy = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (!entry.isIntersecting) return;
+                    var id = '#' + entry.target.id;
+                    navLinks.forEach(function (link) {
+                        if (link.getAttribute('href') === id) {
+                            link.setAttribute('aria-current', 'true');
+                        } else {
+                            link.removeAttribute('aria-current');
+                        }
                     });
-                }
-            });
-        });
+                });
+            }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+            spySections.forEach(function (section) { spy.observe(section); });
+        }
+
+        // 入场动画
+        var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+        var reduceMotion = window.matchMedia &&
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!('IntersectionObserver' in window) || reduceMotion) {
+            revealEls.forEach(function (el) { el.classList.add('is-in'); });
+        } else {
+            var revealer = new IntersectionObserver(function (entries, observer) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-in');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08, rootMargin: '0px 0px -8% 0px' });
+            revealEls.forEach(function (el) { revealer.observe(el); });
+        }
+    })();
     </script>
 </body>
 </html>
